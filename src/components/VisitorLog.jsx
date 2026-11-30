@@ -3,26 +3,25 @@ import oauImage from "../assets/oau_logo.png";
 
 function VisitorLog() {
   return (
-    <div className="w-full md:max-w-[500px] min-h-screen flex flex-col gap-2 px-6 py-4 mx-auto items-center justify-center overflow-x-hidden ">
-      <div className="size-20">
-        <img src={oauImage} alt="oau logo image" className="" />
-      </div>
-      <h1 className="text-xl md:text-lg font-bold text-green-700 text-center">
-        E-Learning Lab: Visitor Log
-      </h1>
-      <h2 className="text-md md:text-sm font-semibold text-orange-500 text-center">
-        Self Service
-      </h2>
-      <p className="text-md md:text-sm font-normal">
-        Welcome to{" "}
-        <span className="text-lg md:text-md text-red-700 font-bold">UNISA</span>{" "}
-        e-learning lab
-      </p>
-      <p className="text-lg md:text-sm text-center">
-        Please complete the form, and submit to self register yourself for a
-        visit!
-      </p>
-      <VisitorLogForm />
+    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-orange-50">
+      <main className="mx-auto flex w-full max-w-xl flex-col items-center px-4 py-6 sm:py-10">
+        <header className="flex flex-col items-center gap-1 text-center">
+          <img src={oauImage} alt="OAU logo" className="size-16 sm:size-20" />
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-green-700">
+            E-Learning Lab: Visitor Log
+          </h1>
+          <p className="text-sm font-semibold uppercase tracking-wide text-orange-500">
+            Self Service
+          </p>
+          <p className="mt-2 text-base text-gray-700">
+            Welcome to <span className="font-bold text-red-700">UNISA</span> e-learning lab
+          </p>
+          <p className="text-sm sm:text-base text-gray-600">
+            Please complete the form and submit to register your visit.
+          </p>
+        </header>
+        <VisitorLogForm />
+      </main>
     </div>
   );
 }
