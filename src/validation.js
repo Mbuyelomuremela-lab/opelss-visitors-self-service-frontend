@@ -1,7 +1,7 @@
 // Same rules as the backend (src/utilitis/identity.js) and the main OPELSS app.
 // The backend re-checks everything; these give visitors instant feedback.
 
-export const CELLPHONE_OPTIONAL_CATEGORIES = ["UNISA Student", "Learner"];
+// A cellphone number is optional for every category (still validated if given).
 
 const SA_MOBILE_RE = /^(?:0|\+27)[6-8]\d{8}$/;
 
@@ -46,11 +46,9 @@ export function validateSaId(value) {
   return true;
 }
 
-/** react-hook-form `validate` for the cellphone, given the selected category. */
-export function validateCellphone(value, category) {
+/** react-hook-form `validate` for the (optional) cellphone. */
+export function validateCellphone(value) {
   const cell = normalizeCellphone(value);
-  if (!cell) {
-    return CELLPHONE_OPTIONAL_CATEGORIES.includes(category) ? true : "Cellphone number is required.";
-  }
+  if (!cell) return true;
   return SA_MOBILE_RE.test(cell) || "Enter a valid SA cellphone number, e.g. 0821234567 or +27821234567.";
 }

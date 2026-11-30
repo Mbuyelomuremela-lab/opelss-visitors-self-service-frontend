@@ -2,11 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import api from "../api";
 import { LABS_BY_PROVINCE, labLabel } from "../labs";
-import {
-  CELLPHONE_OPTIONAL_CATEGORIES,
-  validateCellphone,
-  validateSaId,
-} from "../validation";
+import { validateCellphone, validateSaId } from "../validation";
 import SuccessModal from "./SuccessModal";
 
 const EMPTY_DETAILS = {
@@ -70,7 +66,6 @@ function VisitorLogForm() {
   const selectedCategory = watch("category");
   const isUnisaStudent = selectedCategory === "UNISA Student";
   const isEducator = selectedCategory === "Educator";
-  const cellphoneOptional = CELLPHONE_OPTIONAL_CATEGORIES.includes(selectedCategory);
 
   const aria = (name) => ({
     "aria-invalid": errors[name] ? "true" : "false",
@@ -214,8 +209,7 @@ function VisitorLogForm() {
             <Field
               id="cellphone_number"
               label="Cellphone number"
-              required={!cellphoneOptional}
-              optional={cellphoneOptional}
+              optional
               error={errors.cellphone_number}
               className={isUnisaStudent ? "sm:col-span-2" : ""}
             >
@@ -228,7 +222,7 @@ function VisitorLogForm() {
                 className={inputClass(errors.cellphone_number)}
                 {...aria("cellphone_number")}
                 {...register("cellphone_number", {
-                  validate: (value) => validateCellphone(value, selectedCategory),
+                  validate: validateCellphone,
                 })}
               />
             </Field>
